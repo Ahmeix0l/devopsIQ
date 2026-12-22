@@ -1,0 +1,23 @@
+
+pipeline {
+    agent {
+        label 'node1'
+    }
+
+    stages {
+        stage('Pipeline Started') {
+            steps {
+                echo 'My first Jenkins Pipeline from GitHub!'
+
+                sh '''
+                    echo "=== Agent Details ==="
+                    hostname
+                    whoami
+
+                    echo "=== Docker Version ==="
+                    docker --version
+                '''
+            }
+        }
+    }
+}
