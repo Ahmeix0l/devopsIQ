@@ -1,14 +1,4 @@
 
-environment {
-    IMAGE_NAME = 'ahmeix0l/devopsiq-web'
-    IMAGE_TAG = '1.0'
-    CONTAINER_NAME = 'devopsiq-pipeline-test'
-
-    ANSIBLE_HOST = '172.18.39.249'
-    ANSIBLE_USER = 'ansiblemaster'
-    ANSIBLE_SSH_KEY = '/home/ubuntu/.ssh/jenkins_ansible'
-}
-
 pipeline {
     agent {
         label 'node1'
@@ -18,8 +8,12 @@ pipeline {
         IMAGE_NAME = 'ahmeix0l/devopsiq-web'
         IMAGE_TAG = '1.0'
         CONTAINER_NAME = 'devopsiq-pipeline-test'
-    }
 
+        ANSIBLE_HOST = '172.18.39.249'
+        ANSIBLE_USER = 'ansiblemaster'
+        ANSIBLE_SSH_KEY = '/home/ubuntu/.ssh/jenkins_ansible'
+    }
+    }
     stages {
 
         stage('Checkout') {
