@@ -1,4 +1,6 @@
-
+ANSIBLE_HOST = '172.18.39.249'
+ANSIBLE_USER = 'ansiblemaster'
+ANSIBLE_SSH_KEY = '/home/ubuntu/.ssh/jenkins_ansible'
 pipeline {
     agent {
         label 'node1'
@@ -76,6 +78,23 @@ pipeline {
                         echo "=== Docker Hub Push Completed ==="
                     '''
                 }
+            }
+        }
+                
+        stage('Ansible Deploy') {
+            steps {
+                sh '''
+                    echo "=== Connecting to Ansible Controller ==="
+        
+                    ssh -i "$ANSIBLE_SSH_KEY" \
+                        -o BatchMode=yes \
+                        -o StrictHostKeyChecking=yes \
+                        "$ANSIBLE_USER@$ANSIBLE_HOST" \
+                        'cd /home/ansiblemaster/ansible-lab &&
+                         ansible-playbook pull-docker-image.yml &&
+                         ansible-playbook deploy-devopsiq.yml &&
+                         ansible ubuntu2204 -b -m command -a "curl -f -I http://localhost:8087/devopsIQ/"'
+                '''
             }
         }
     }
